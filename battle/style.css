@@ -1,9 +1,7 @@
-.battle-section{padding-block:72px;border-top:1px solid var(--line)}
-.battle-section .section-heading{gap:24px}.battle-section .eyebrow{margin-bottom:9px;color:var(--muted)}
-.battle-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 20px;background:#e9ebdf;border:1px solid var(--line);border-bottom:0;border-radius:16px 16px 0 0;font-size:14px}
-.battle-toolbar>div{display:flex;gap:8px;flex-wrap:wrap}.battle-toolbar button{background:var(--ink);color:var(--paper);border-radius:7px;min-height:44px;padding:10px 15px;font-size:14px}
-.battle-toolbar button:focus-visible,.battle-note a:focus-visible{outline:3px solid #77a645;outline-offset:4px}
-.battle-embed-wrap{overflow:hidden;border:1px solid var(--line);border-radius:0 0 16px 16px;background:var(--paper)}
-.battle-embed{display:block;width:100%;height:900px;border:0;background:var(--paper)}
-.battle-note{margin-top:14px;color:var(--muted);font-size:14px;line-height:1.9}.battle-note kbd{font:inherit;background:#e9ebdf;border:1px solid var(--line);border-radius:4px;padding:1px 5px;margin-inline:2px;color:var(--ink)}.battle-note a{color:var(--ink);text-decoration:underline;text-underline-offset:4px;white-space:nowrap}
-@media(max-width:700px){.battle-section{padding-block:44px}.battle-toolbar{padding:14px}.battle-section .section-heading{align-items:start;flex-direction:column;gap:12px}.battle-embed{height:1180px}}
+.battle-feature{min-width:0;scroll-margin-top:24px}
+.battle-feature .battle-embed-wrap{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;background:#747c6c}
+.battle-feature .battle-embed{display:block;position:absolute;inset:0;width:100%;height:100%;border:0}
+.battle-caption{align-items:flex-start;flex-wrap:wrap}.battle-caption h2{font-size:15px}.battle-caption #battle-status{font-size:12px;color:var(--muted);margin-top:5px}
+.battle-actions{display:flex;flex-wrap:wrap;gap:6px}.battle-actions button{background:#e9ebdf;border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:40px;font-size:12px}.battle-actions button:hover{background:var(--acid)}.battle-actions button:focus-visible{outline:3px solid #77a645;outline-offset:3px}
+.battle-note{font-size:12px;line-height:1.8;color:var(--muted);margin:0}.battle-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.battle-caption{gap:8px}.battle-caption .battle-actions{width:100%}.battle-actions button{min-height:44px;flex:1}.battle-note{font-size:12px}}

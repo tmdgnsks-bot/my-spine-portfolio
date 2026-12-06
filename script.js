@@ -825,6 +825,8 @@ if ("IntersectionObserver" in window) {
   );
 }
 renderWorks();
+// The hero now hosts the interactive demo; gallery/viewer behavior stays independent.
+if (document.querySelector("#hero-player")) {
 featuredWorks.forEach((work, index) => {
   const button = document.createElement("button");
   button.type = "button";
@@ -850,6 +852,7 @@ $("#hero-pause").addEventListener("click", () => {
   if (state.heroManualPause) stopHeroRotation();
   else scheduleHeroRotation();
 });
+}
 document.querySelectorAll("[data-filter]").forEach((button) =>
   button.addEventListener("click", () => {
     state.filter = button.dataset.filter;
@@ -969,3 +972,4 @@ setText(
   String(allWorks.filter((work) => !work.sample).length).padStart(2, "0"),
 );
 setText("#current-year", new Date().getFullYear());
+
