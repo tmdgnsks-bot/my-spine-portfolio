@@ -5,3 +5,5 @@
 .battle-actions{display:flex;flex-wrap:wrap;gap:6px}.battle-actions button{background:#e9ebdf;border:1px solid var(--line);border-radius:6px;padding:7px 10px;min-height:40px;font-size:12px}.battle-actions button:hover{background:var(--acid)}.battle-actions button:focus-visible{outline:3px solid #77a645;outline-offset:3px}
 .battle-note{font-size:12px;line-height:1.8;color:var(--muted);margin:0}.battle-note a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.battle-caption{gap:8px}.battle-caption .battle-actions{width:100%}.battle-actions button{min-height:44px;flex:1}.battle-note{font-size:12px}}
+
+.battle-wip{margin:0 0 9px;padding:8px 11px;border-left:3px solid #a9bd80;background:#e9eddf;color:#65705b;font-size:12px;line-height:1.8;border-radius:0 5px 5px 0}.battle-wip strong{font-size:11px;letter-spacing:.025em;color:#48573c;margin-right:8px}
