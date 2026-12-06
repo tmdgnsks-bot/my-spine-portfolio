@@ -1,51 +1,29 @@
-import { battleConfig as config } from './config.js';
-import { SpineActor } from './spine-actor.js';
-
-function initializeBattle() {
-  const root = document.querySelector('#battle');
-  const actors = [];
-  const statuses = new Map();
-  const status = root.querySelector('[data-battle-status]');
-  const debug = root.querySelector('[data-battle-debug]');
-  const debugEnabled = new URLSearchParams(location.search).get('battleDebug') === '1';
-  debug.hidden = !debugEnabled;
-
-  for (const id of ['player', 'dummy']) {
-    const c = config[id];
-    const figure = root.querySelector(`[data-actor="${id}"]`);
-    const health = root.querySelector(`[data-health="${id}"]`);
-    health.max = c.maxHealth; health.value = c.maxHealth;
-    root.querySelector(`[data-health-text="${id}"]`).textContent = `${c.maxHealth} / ${c.maxHealth}`;
-    const actor = new SpineActor(figure.querySelector('.battle-spine'), { ...c, defaultMix: config.defaultMix }, (state, message) => {
-      figure.dataset.state = state;
-      figure.querySelector('.battle-actor-status').textContent = `${c.label} · ${message}`;
-      statuses.set(id, state);
-      status.textContent = [...statuses.values()].includes('error') ? '리소스 로딩 오류 · 아래 메시지를 확인해 주세요.' :
-        statuses.size === 2 && [...statuses.values()].every(s => s === 'ready') ? 'SPINE 4.3 · IDLE' : '1단계 · 리소스 연결 전 미리보기';
-      root.querySelector(`[data-debug-actor="${id}"]`).textContent = message;
-    }, config.playbackSpeed);
-    actors.push(actor);
-    actor.load();
-  }
-
-  if (config.background) {
-    const image = new Image();
-    image.onload = () => { root.querySelector('.battle-stage').style.backgroundImage = `url("${image.src}")`; };
-    image.onerror = () => { console.error('[Battle/background]', image.src); status.textContent = `배경 로딩 실패: ${config.background}`; };
-    image.src = new URL(config.background, document.baseURI).href;
-  }
-  function reset() {
-    actors.forEach(actor => actor.reset());
-    for (const id of ['player', 'dummy']) root.querySelector(`[data-health="${id}"]`).value = config[id].maxHealth;
-  }
-  root.querySelector('[data-battle-reset]').addEventListener('click', reset);
-  root.addEventListener('keydown', event => {
-    if (event.repeat || event.target.closest('input, select, textarea, button')) return;
-    if (event.code === config.keys.reset) { event.preventDefault(); reset(); }
-  });
-  // 페이지를 떠날 때만 해제합니다. bfcache 복귀에서는 기존 인스턴스를 보존합니다.
-  window.addEventListener('pagehide', event => { if (!event.persisted) actors.forEach(actor => actor.dispose()); });
-
+// Embedded v16 keeps its Spine runtime, inputs and CSS independent of the gallery.
+const root=document.getElementById('battle');
+const frame=document.getElementById('battle-demo');
+const status=document.getElementById('battle-status');
+const viewer=document.getElementById('work-viewer');
+let loaded=false,ready=false,visible=false,lastActive=null;
+function activity(force=false){
+ const active=visible&&!document.hidden&&!viewer?.open;
+ if(loaded&&(force||active!==lastActive)){lastActive=active;frame.contentWindow?.postMessage({type:'portfolio:battle-visibility',active},location.origin);}
 }
-if (document.readyState !== 'complete') document.addEventListener('DOMContentLoaded', initializeBattle, { once: true });
-else initializeBattle();
+function load(){if(loaded)return;loaded=true;status.textContent='전투 데모를 불러오는 중…';frame.src=frame.dataset.src;}
+window.addEventListener('message',event=>{
+ if(event.origin!==location.origin||event.source!==frame.contentWindow||!event.data)return;
+ const data=event.data;
+ if(data.type==='battle:resize'&&Number.isFinite(data.height)&&data.height>=200&&data.height<=2400)frame.style.height=Math.ceil(data.height)+'px';
+ if(data.type==='battle:ready'){ready=true;status.textContent='SPINE 4.3 · 화면을 클릭하고 조작해 보세요.';activity(true);}
+ if(data.type==='battle:error')status.textContent='데모를 불러오지 못했습니다. 아래 새 탭 링크로 다시 열어 주세요.';
+});
+frame.addEventListener('load',()=>activity(true));
+function observe(){if('IntersectionObserver' in window){
+ const loader=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){load();loader.disconnect();}},{rootMargin:'300px'});loader.observe(root);
+ new IntersectionObserver(entries=>{const e=entries[0];visible=e.isIntersecting&&e.intersectionRect.height>=Math.min(160,e.boundingClientRect.height/4);activity();},{threshold:[0,.05,.1,.2,.5,1]}).observe(frame);
+}else{visible=true;load();}}
+if(document.readyState==='complete')observe();else window.addEventListener('load',observe,{once:true});
+document.addEventListener('visibilitychange',()=>activity());
+if(viewer)new MutationObserver(()=>activity()).observe(viewer,{attributes:true,attributeFilter:['open']});
+document.getElementById('battle-focus').addEventListener('click',()=>{load();frame.focus();if(ready)status.textContent='← → 이동 · ↑ 점프 · A 공격 · R 초기화';});
+document.getElementById('battle-fullscreen').addEventListener('click',async()=>{load();try{if(frame.requestFullscreen)await frame.requestFullscreen();else throw Error('unsupported');}catch{status.textContent='전체 화면을 지원하지 않습니다. 아래 새 탭 링크를 이용해 주세요.';}});
+window.addEventListener('pagehide',()=>{visible=false;activity();});
