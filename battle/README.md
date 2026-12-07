@@ -114,3 +114,7 @@ Headless Chromium의 실제 WebGL에서 포트폴리오 하위 경로, 하단 �
 ## v29 투사체 root 수정
 
 - root 위치를 수정한 제공 effect.json으로 교체했습니다. atlas/PNG, 표시 크기, 발사 이벤트와 보이스 설정을 유지합니다.
+
+## v30 투사체 형태 수정
+
+- 형태 가독성을 수정한 제공 effect.json으로 교체했습니다. atlas/PNG, 크기, 배경 톤과 발사/보이스 설정을 유지합니다.
