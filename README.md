@@ -188,3 +188,5 @@ Spine®은 Esoteric Software의 상표입니다. 런타임과 공식 샘플은 �
 ## 블루 아카이브 · 아스나(바니걸)
 
 제공한 약 19.88초 영상을 Video 작품으로 추가했습니다. 원래 672×644 화면과 60fps, 오디오를 유지하고 웹 재생용 H.264/fast-start MP4로 최적화했습니다. 영상에서 추출한 썸네일은 전체 프레임을 사용합니다. 기존 작품 목록은 보존하고 새 항목을 앞에 배치했으며 개인 작업 수는 16개입니다. 파일은 `assets/blue-archive-asuna-bunny/asuna-bunny.mp4`, 썸네일은 `assets/previews/blue-archive-asuna-bunny.webp`입니다.
+
+새 캐릭터 리소스의 skill을 D 키에 연결했습니다. magic 이벤트 순간 muzzle 본에서 임시 투사체가 발사되며, 실제 투사체 리소스는 추후 교체할 예정입니다.

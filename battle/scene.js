@@ -14,7 +14,7 @@ window.addEventListener('message',event=>{
  if(event.origin!==location.origin||event.source!==frame.contentWindow||!event.data)return;
  const data=event.data;
  if(!compact&&data.type==='battle:resize'&&Number.isFinite(data.height)&&data.height>=200&&data.height<=2400)frame.style.height=Math.ceil(data.height)+'px';
- if(data.type==='battle:ready'){ready=true;status.textContent='화면 클릭 · 방향키 이동 / 점프 · A 공격';activity(true);}
+ if(data.type==='battle:ready'){ready=true;status.textContent='화면 클릭 · 방향키 이동 / 점프 · A 공격 · D 스킬';activity(true);}
  if(data.type==='battle:audio'){document.getElementById('battle-audio').textContent=data.enabled?'음소거':'소리 켜기';document.getElementById('battle-audio').setAttribute('aria-pressed',String(data.enabled));}
  if(data.type==='battle:error')status.textContent='데모를 불러오지 못했습니다. 아래 새 탭 링크로 다시 열어 주세요.';
 });
@@ -27,7 +27,7 @@ if(document.readyState==='complete')observe();else window.addEventListener('load
 if(compact)load();
 document.addEventListener('visibilitychange',()=>activity());
 if(viewer)new MutationObserver(()=>activity()).observe(viewer,{attributes:true,attributeFilter:['open']});
-document.getElementById('battle-focus').addEventListener('click',()=>{load();frame.focus();if(ready)status.textContent='← → 이동 · ↑ 점프 · A 공격 · R 초기화';});
+document.getElementById('battle-focus').addEventListener('click',()=>{load();frame.focus();if(ready)status.textContent='← → 이동 · ↑ 점프 · A 공격 · D 스킬 · R 초기화';});
 document.getElementById('battle-fullscreen').addEventListener('click',async()=>{load();try{if(frame.requestFullscreen)await frame.requestFullscreen();else throw Error('unsupported');}catch{status.textContent='전체 화면을 지원하지 않습니다. 아래 새 탭 링크를 이용해 주세요.';}});
 window.addEventListener('pagehide',()=>{visible=false;activity();});
 
