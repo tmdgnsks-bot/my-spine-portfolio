@@ -9,6 +9,18 @@
  */
 const works = [
   {
+    id: "blue-archive-asuna-bunny",
+    title: "블루 아카이브 · 아스나(바니걸)",
+    role: "캐릭터 애니메이션",
+    tags: ["블루 아카이브", "블루아카이브", "아스나", "바니걸", "캐릭터 애니메이션"],
+    description: "블루 아카이브 아스나(바니걸) 캐릭터의 애니메이션 영상입니다.",
+    type: "video",
+    media: "assets/blue-archive-asuna-bunny/asuna-bunny.mp4",
+    thumbnail: "assets/previews/blue-archive-asuna-bunny.webp",
+    backgroundColor: "#111111",
+    heroBackground: "#111111",
+  },
+  {
     id: "bluestone-npc",
     title: "블루스톤 · NPC",
     role: "NPC 애니메이션",
