@@ -196,3 +196,5 @@ Spine®은 Esoteric Software의 상표입니다. 런타임과 공식 샘플은 �
 - 마법사 소녀 · Spine 모션 작업물 추가: 제공한 Spine 4.3.23 JSON/atlas/PNG를 보존하고 hideAnimations: ["jump"]로 갤러리 모션 목록에서 점프를 숨깁니다. 상단 전투 데모 리소스는 변경하지 않습니다.
 
 - 마법사 소녀 갤러리 리소스를 새 character.zip으로 교체하고 기본 재생을 skill로 지정했습니다. backdash를 포함한 6개 모션을 표시하며 jump 숨김은 유지합니다.
+
+- 마법사 소녀 갤러리를 최신 플레이어 JSON과 대응 atlas/PNG로 갱신했습니다. 기본 skill 재생을 유지하고 jump/backjump/backdash는 모션 목록에서 숨깁니다.
