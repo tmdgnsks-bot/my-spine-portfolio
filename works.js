@@ -9,6 +9,22 @@
  */
 const works = [
   {
+    id: "witch-girl-spine",
+    title: "마법사 소녀 · Spine 모션",
+    role: "리깅 · 캐릭터 애니메이션",
+    tags: ["Spine", "마법사", "캐릭터", "작업 중"],
+    description: "현재 작업 중인 마법사 소녀의 대기, 걷기, 달리기, 공격, 스킬 모션입니다.",
+    type: "spine",
+    skeleton: "assets/witch-girl-spine/character.json",
+    atlas: "assets/witch-girl-spine/character.atlas.txt",
+    animation: "idle",
+    hideAnimations: ["jump"],
+    spineVersion: "4.3",
+    thumbnail: "assets/previews/witch-girl-spine.webp",
+    backgroundColor: "#303b53",
+    featured: true,
+  },
+  {
     id: "blue-archive-asuna-bunny",
     title: "블루 아카이브 · 아스나(바니걸)",
     role: "캐릭터 애니메이션",

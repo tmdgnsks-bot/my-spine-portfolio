@@ -192,3 +192,5 @@ Spine®은 Esoteric Software의 상표입니다. 런타임과 공식 샘플은 �
 새 캐릭터 리소스의 skill을 D 키에 연결했습니다. magic 이벤트 순간 muzzle 본에서 임시 투사체가 발사되며, 실제 투사체 리소스는 추후 교체할 예정입니다.
 
 - v26: 제공한 Spine 4.3.23 투사체 magic 애니메이션 적용. D 스킬의 magic 이벤트에서 muzzle 본 위치로 발사하며, 비행 중 원본 모션을 반복합니다.
+
+- 마법사 소녀 · Spine 모션 작업물 추가: 제공한 Spine 4.3.23 JSON/atlas/PNG를 보존하고 hideAnimations: ["jump"]로 갤러리 모션 목록에서 점프를 숨깁니다. 상단 전투 데모 리소스는 변경하지 않습니다.
