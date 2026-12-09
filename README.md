@@ -198,3 +198,5 @@ Spine®은 Esoteric Software의 상표입니다. 런타임과 공식 샘플은 �
 - 마법사 소녀 갤러리 리소스를 새 character.zip으로 교체하고 기본 재생을 skill로 지정했습니다. backdash를 포함한 6개 모션을 표시하며 jump 숨김은 유지합니다.
 
 - 마법사 소녀 갤러리를 최신 플레이어 JSON과 대응 atlas/PNG로 갱신했습니다. 기본 skill 재생을 유지하고 jump/backjump/backdash는 모션 목록에서 숨깁니다.
+
+- 재전달한 JSON이 기존 반영 파일과 바이트 단위로 동일함을 확인했습니다. 캐시 영향을 피하도록 JSON과 최신 skill 썸네일에 내용 버전 파일명을 적용했습니다.
