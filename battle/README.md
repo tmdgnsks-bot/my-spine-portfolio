@@ -131,3 +131,9 @@ Headless Chromium의 실제 WebGL에서 포트폴리오 하위 경로, 하단 �
 - 후방 방향키 더블 탭은 backdash 단발 동작입니다. 키를 떼도 완료하며 유지 입력으로 반복하지 않습니다. 거리 .20, 높이 .08은 ReviewConfig.backdash로 조절합니다. 전방 대시는 기존 유지 방식이며 더미를 지나면 후진 걷기로 전환합니다.
 - 제공 파일의 backdash는 0초 빈 클립이므로 backjump를 원본 속도로 대체 재생합니다. backdash에 실제 모션이 들어오면 자동 사용합니다. 이를 콘솔에도 표시합니다.
 - 좌우/더미 통과, 후방 걷기, 키 해제 후 백대시 완료, 백점프 높이·착지, 전방 대시 점프 및 공격/스킬 개별 보이스를 Chromium에서 확인했습니다.
+
+## v33 백대시 시간 단축 / JSON 교체
+
+- 제공한 character.json을 원본 바이트 그대로 교체했습니다. atlas/PNG는 유지합니다.
+- 백대시 TrackEntry에만 timeScale=2를 적용해 약 .667→.333초로 단축했습니다. 이동 거리와 낮은 높이는 유지하며 이동·모션·착지 완료를 같은 트랙 시간에 맞춥니다. 다른 모션 속도는 유지합니다. ReviewConfig.backdash.playbackRate로 조절합니다.
+- 새 JSON도 backdash가 0초이므로 backjump 대체 재생 규칙을 유지합니다.
