@@ -576,6 +576,7 @@ function openWork(work, list = filteredWorks()) {
   $("#speed-select").value = "1";
   $("#animation-select").replaceChildren(new Option("불러오는 중…", ""));
   $("#animation-select").disabled = true;
+  $("#animation-buttons").replaceChildren(Object.assign(document.createElement("span"), {className: "animation-loading", textContent: "불러오는 중…"}));
   $("#viewer-prev").disabled = state.viewerWorks.length < 2;
   $("#viewer-next").disabled = state.viewerWorks.length < 2;
   if (!viewer.open) {
@@ -614,6 +615,25 @@ function openWork(work, list = filteredWorks()) {
     openImage(work, token);
   }
 }
+function syncAnimationButtons() {
+  const name = $("#animation-select").value;
+  $("#animation-buttons").querySelectorAll("button").forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.animation === name));
+  });
+}
+function renderAnimationButtons(animations) {
+  const list = $("#animation-buttons");
+  list.replaceChildren();
+  animations.forEach((animation) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "animation-button";
+    button.dataset.animation = animation.name;
+    button.textContent = animation.name;
+    button.setAttribute("aria-pressed", "false");
+    list.append(button);
+  });
+}
 function openSpine(work, token) {
   if (!window.spine?.SpinePlayer) {
     showViewerMessage(
@@ -640,6 +660,7 @@ function openSpine(work, token) {
               new Option(animation.name, animation.name),
             ),
           );
+          renderAnimationButtons(animations);
           const initial =
             animations.find((animation) => animation.name === work.animation) ||
             animations[0];
@@ -648,6 +669,7 @@ function openSpine(work, token) {
             player.config.animation = initial.name;
             player.setAnimation(initial.name, true);
           }
+          syncAnimationButtons();
           $("#animation-select").disabled = animations.length === 0;
           $("#viewer-playback").disabled = false;
           if (motionPreference.matches) player.pause();
@@ -716,6 +738,7 @@ function selectProjectMedia(work, index) {
     $("#speed-select").value = "1";
     $("#animation-select").replaceChildren(new Option("불러오는 중…", ""));
     $("#animation-select").disabled = true;
+  $("#animation-buttons").replaceChildren(Object.assign(document.createElement("span"), {className: "animation-loading", textContent: "불러오는 중…"}));
     openSpine(selected, token);
   } else if (selected.type === "video") openVideo(selected, token);
   else openImage(selected, token);
@@ -893,12 +916,19 @@ viewer.addEventListener("click", (event) => {
 });
 $("#viewer-prev").addEventListener("click", () => navigateWork(-1));
 $("#viewer-next").addEventListener("click", () => navigateWork(1));
+$("#animation-buttons").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-animation]");
+  if (!button || $("#animation-select").disabled) return;
+  $("#animation-select").value = button.dataset.animation;
+  $("#animation-select").dispatchEvent(new Event("change", {bubbles: true}));
+});
 $("#animation-select").addEventListener("change", (event) => {
   const player = state.viewerPlayer;
   if (!player?.skeleton || !event.target.value) return;
   try {
     player.config.animation = event.target.value;
     player.setAnimation(event.target.value, true);
+    syncAnimationButtons();
     player.play();
     syncPlaybackButton();
   } catch (error) {
@@ -963,6 +993,7 @@ setInterval(() => {
     )
   )
     $("#animation-select").value = track.animation.name;
+  syncAnimationButtons();
   const speed = String(state.viewerPlayer.speed);
   if ([...$("#speed-select").options].some((option) => option.value === speed))
     $("#speed-select").value = speed;

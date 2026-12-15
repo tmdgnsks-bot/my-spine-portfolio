@@ -1990,3 +1990,16 @@ nav span {
     grid-column: 1 / -1;
   }
 }
+
+
+/* Always-visible motion buttons in the portfolio viewer. */
+.spine-settings[hidden],.spine-settings select[hidden]{display:none!important}
+.animation-picker{min-width:0;margin-bottom:15px;grid-column:1/-1}
+.animation-picker-title{margin:0 0 8px;color:var(--muted);font-size:11px;font-weight:600}
+.animation-buttons{display:flex;flex-wrap:wrap;gap:6px;max-height:250px;overflow-y:auto;padding:2px 3px 3px 1px;scrollbar-width:thin}
+.animation-button{max-width:100%;min-height:36px;border:1px solid var(--line);border-radius:5px;padding:8px 11px;background:#eceee5;color:var(--ink);font-family:inherit;font-size:12px;font-weight:500;line-height:1.4;overflow-wrap:anywhere;cursor:pointer;text-align:left;transition:background .15s,border-color .15s}
+.animation-button:hover{background:#dce5cb;border-color:#879d66}
+.animation-button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.animation-button:focus-visible{outline:3px solid #91ac62;outline-offset:2px}
+.animation-loading{font-size:11px;color:var(--muted);padding:6px 0}
+@media(max-width:760px){.viewer-info{display:flex;flex-direction:column}.viewer-info>.spine-settings{order:-1;margin-top:0;margin-bottom:20px;padding-top:0;border-top:0}.animation-picker{margin-bottom:0}.animation-buttons{max-height:200px}.animation-button{min-height:44px;padding:10px 13px}.spine-settings>.playback-button{grid-column:auto}}

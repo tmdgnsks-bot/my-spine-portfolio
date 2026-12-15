@@ -17,12 +17,12 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="vendor/spine-player/spine-player.min.css" />
-    <link rel="stylesheet" href="style.css?v=20261108t" />
+    <link rel="stylesheet" href="style.css?v=animation-buttons-v1" />
     <link rel="stylesheet" href="battle/style.css?v=20261207-wip-v23" />
     <script type="module" src="battle/scene.js?v=20261207-skill-v25"></script>
     <script defer src="vendor/spine-player/spine-player.min.js"></script>
     <script defer src="works.js?v=20261210-knight-second"></script>
-    <script defer src="script.js?v=20261206-hero-v17"></script>
+    <script defer src="script.js?v=animation-buttons-v1"></script>
   </head>
   <body>
     <a class="skip-link" href="#work">작업물로 바로 가기</a>
@@ -223,11 +223,12 @@
           </dl>
           <div class="viewer-tags" id="viewer-tags"></div>
           <div class="spine-settings" id="spine-settings">
+            <div class="animation-picker">
+              <p class="animation-picker-title">애니메이션</p>
+              <div id="animation-buttons" class="animation-buttons" role="group" aria-label="애니메이션 선택"><span class="animation-loading">불러오는 중…</span></div>
+              <select id="animation-select" aria-label="애니메이션" hidden disabled><option>불러오는 중…</option></select>
+            </div>
             <label
-              >애니메이션<select id="animation-select" disabled>
-                <option>불러오는 중…</option>
-              </select></label
-            ><label
               >재생 속도<select id="speed-select">
                 <option value="0.25">0.25×</option>
                 <option value="0.5">0.5×</option>
