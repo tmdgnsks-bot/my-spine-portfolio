@@ -228,8 +228,8 @@ window.ReviewConfig={
   bodyCollision:{distance:.13,pushSpeed:.045,jumpClearance:.22},
   doubleTapMs:260,walkSpeed:0.18,dashDistance:0.46,jumpHeight:0.55,
   backdash:{distance:.20,height:.08,playbackRate:1,fallbackPlaybackRate:2,fallbackAnimation:'backjump'},facingDeadzone:.003,
-  worldScreens:3,startX:0.35,minX:0.16,maxX:2.84,groundBottom:0.09,actorWidth:0.56,actorHeight:0.66,
-  dummyX:0.78,dummyWidth:0.12,camera:{maxZoom:1,padding:0.08,safetyPadding:0.025,response:7},
+  worldScreens:3,startX:1.285,minX:0.16,maxX:2.84,groundBottom:0.09,actorWidth:0.56,actorHeight:0.66,
+  dummyX:1.715,dummyWidth:0.12,camera:{fixedZoom:.72,lookAhead:.215,response:7},
   scenery:{closeScale:1.6,farScale:1.45,parallax:0.7},
   rendering:{padding:4,maxCanvasSize:2048},
   // Preserve v9 body framing. Export-wide bounds include oversized effects.
@@ -394,7 +394,7 @@ window.ReviewCombat=class ReviewCombat{
  const footstepEvents=[];
  let player=null,selected='idle',ready=false,animationMap=new Map(),mode='control',movement='idle';
  let x=CONFIG.startX,dummyX=CONFIG.dummyX,height=0,facing=1,dash=null,jump=null,lastHorizontal=1,lastTap={code:null,time:-Infinity};
- let lastFrame=null,suspended=false,resumeAfterSuspend=false,dashCount=0,camera={center:.455,zoom:1};
+ let lastFrame=null,suspended=false,resumeAfterSuspend=false,dashCount=0,camera={center:1.5,zoom:CONFIG.camera.fixedZoom};
  const has=code=>(held.get(code)?.size||0)>0;
  function direction(){const left=has(CONFIG.keys.left),right=has(CONFIG.keys.right);return left&&right?lastHorizontal:right?1:left?-1:0;}
  function updateFacing(){if(mode!=='control'||jump||height>0)return;const delta=dummyX-x;if(Math.abs(delta)>CONFIG.facingDeadzone)facing=Math.sign(delta);}
@@ -410,14 +410,12 @@ window.ReviewCombat=class ReviewCombat{
   $('ground-shadow').style.opacity=String(.13-.07*air);
  }
  function updateCamera(dt,snap=false){
-  const left=Math.min(x-CONFIG.actorWidth/2,dummyX-CONFIG.dummyWidth/2);
-  const right=Math.max(x+CONFIG.actorWidth/2,dummyX+CONFIG.dummyWidth/2);
-  const span=Math.max(.001,right-left),midpoint=(left+right)/2;
-  const verticalSpan=CONFIG.actorHeight+height;
-  const target=Math.min(CONFIG.camera.maxZoom,(1-2*CONFIG.camera.padding)/span,(1-CONFIG.groundBottom-CONFIG.camera.padding)/verticalSpan),blend=snap?1:1-Math.exp(-CONFIG.camera.response*dt);
-  camera.zoom+=(target-camera.zoom)*blend;camera.center+=(midpoint-camera.center)*blend;
-  const safety=.5-CONFIG.camera.safetyPadding;camera.zoom=Math.min(camera.zoom,2*safety/span,(1-CONFIG.groundBottom-CONFIG.camera.safetyPadding)/verticalSpan);
-  camera.center=Math.max(right-safety/camera.zoom,Math.min(left+safety/camera.zoom,camera.center));
+  // Fixed scale: target separation and jump height never alter zoom.
+  camera.zoom=CONFIG.camera.fixedZoom;
+  const halfView=.5/camera.zoom;
+  const target=Math.max(halfView,Math.min(CONFIG.worldScreens-halfView,x+CONFIG.camera.lookAhead*facing));
+  const blend=snap?1:1-Math.exp(-CONFIG.camera.response*dt);
+  camera.center+=(target-camera.center)*blend;
   const {width,height:stageHeight}=$('stage').getBoundingClientRect();
   const groundScreen=(1-CONFIG.groundBottom)*stageHeight;
   const tx=width*(.5-camera.center*camera.zoom),ty=groundScreen-(1-CONFIG.groundBottom)*stageHeight*camera.zoom;
