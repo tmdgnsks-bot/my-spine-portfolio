@@ -64,6 +64,7 @@ function playerConfig(work, extra = {}) {
     atlas: work.atlas,
     ...(work.animation ? { animation: work.animation } : {}),
     ...(work.skin ? { skin: work.skin } : {}),
+    defaultMix: 0,
     premultipliedAlpha: work.premultipliedAlpha ?? true,
     alpha: true,
     backgroundColor: "#00000000",
@@ -71,7 +72,7 @@ function playerConfig(work, extra = {}) {
     showControls: false,
     showLoading: false,
     interactive: false,
-    viewport: { padLeft: "7%", padRight: "7%", padTop: "8%", padBottom: "8%" },
+    viewport: { padLeft: "7%", padRight: "7%", padTop: "8%", padBottom: "8%", transitionTime: 0 },
     ...extra,
   };
 }
@@ -634,6 +635,16 @@ function renderAnimationButtons(animations) {
     list.append(button);
   });
 }
+function playViewerAnimation(player, name) {
+  player.animationState.data.defaultMix = 0;
+  player.animationState.clearTracks();
+  player.skeleton.setupPose();
+  player.config.animation = name;
+  const entry = player.setAnimation(name, true);
+  entry.mixDuration = 0;
+  player.animationState.apply(player.skeleton);
+  player.playTime = 0;
+}
 function openSpine(work, token) {
   if (!window.spine?.SpinePlayer) {
     showViewerMessage(
@@ -666,8 +677,7 @@ function openSpine(work, token) {
             animations[0];
           if (initial) {
             $("#animation-select").value = initial.name;
-            player.config.animation = initial.name;
-            player.setAnimation(initial.name, true);
+            playViewerAnimation(player, initial.name);
           }
           syncAnimationButtons();
           $("#animation-select").disabled = animations.length === 0;
@@ -926,8 +936,7 @@ $("#animation-select").addEventListener("change", (event) => {
   const player = state.viewerPlayer;
   if (!player?.skeleton || !event.target.value) return;
   try {
-    player.config.animation = event.target.value;
-    player.setAnimation(event.target.value, true);
+    playViewerAnimation(player, event.target.value);
     syncAnimationButtons();
     player.play();
     syncPlaybackButton();
