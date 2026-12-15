@@ -176,3 +176,8 @@ Headless Chromium의 실제 WebGL에서 포트폴리오 하위 경로, 하단 �
 - 제공 character.json 원본으로 플레이어 데이터를 교체했습니다. 월드 내 player z-index=2, dummy=1로 플레이어를 앞에 그립니다.
 - attack 임시 타격 판정을 제거했습니다. 원본 attack 슬롯/attachment의 활성 구간(.233333~.466667초)에 실제 교차한 위치로 1회 타격합니다. 앉기 공격도 원본 박스를 사용합니다.
 - attack의 voice 이벤트(.166667초)에 grunt를 한 번 재생합니다. 해당 모션의 시작 시 기합은 제거했습니다. 보이스 이벤트가 없는 crouch_attack/skill은 기존 시작 시 기합을 유지하며, 향후 voice가 추가되면 이벤트 재생을 우선합니다. 리뷰 재생에서는 전투 보이스를 발생시키지 않습니다.
+
+## v42 반복 공격 보이스 수정 / 히트스톱
+
+- 제공 character.json을 적용했습니다. Spine TrackEntry 재사용으로 WeakSet 표시가 남아, 공격 5회 중 grunt가 1회만 재생되던 문제를 재현했습니다. 중복 방지를 재생 객체 단위에서 공격/스킬 1회 상태로 옮겼습니다.
+- attack은 voice 이벤트, 이벤트가 없는 crouch_attack은 시작 시 매번 한 번 재생합니다. hitstopSeconds를 .055→.110으로 변경했습니다.
