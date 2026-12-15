@@ -18,7 +18,7 @@ const works = [
     skeleton: "assets/witch-girl-spine/fdbb36956f3f/character.json",
     atlas: "assets/witch-girl-spine/fdbb36956f3f/character.atlas.txt",
     animation: "skill",
-    hideAnimations: ["jump", "backjump", "backdash", "crouch", "crouch_attack", "crouch_idle", "efff"],
+    hideAnimations: ["jump", "backjump", "backdash", "crouch", "crouch_attack", "crouch_idle", "efff", "idle2"],
     spineVersion: "4.3",
     thumbnail: "assets/previews/witch-girl-spine-7d9d81a6da05.webp",
     backgroundColor: "#303b53",
