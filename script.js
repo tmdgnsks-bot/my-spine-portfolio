@@ -595,7 +595,9 @@ function openWork(work, list = filteredWorks()) {
     const heading = document.createElement("div");
     heading.className = "media-tabs-heading";
     const label = document.createElement("span");
-    label.textContent = "다른 영상·모션 보기";
+    label.textContent = work.mediaItems.every((item) => item.type === "image")
+      ? "다른 드로잉 보기"
+      : "다른 영상·모션 보기";
     const count = document.createElement("span");
     count.className = "media-tabs-count";
     count.textContent = work.mediaItems.length + "개";

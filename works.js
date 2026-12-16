@@ -391,6 +391,61 @@ const works = [
     ],
   },
   {
+    "id": "drawing-sketchbook",
+    "title": "드로잉 스케치북 · 인물과 판타지",
+    "subtitle": "인물 채색 · 캐릭터 스케치 · 형태 스터디 / 7점",
+    "role": "드로잉 · 캐릭터 스케치",
+    "tags": [
+      "드로잉",
+      "스케치",
+      "인물",
+      "판타지"
+    ],
+    "description": "인물 채색과 판타지 캐릭터 러프, 인체·해골 형태 스터디를 모은 드로잉 작업입니다. 7점의 그림을 선택해 볼 수 있습니다.",
+    "type": "image",
+    "media": "assets/drawing-sketchbook/winter-portrait.png",
+    "thumbnail": "assets/drawing-sketchbook/cover.webp",
+    "backgroundColor": "#e7e7e7",
+    "featured": false,
+    "mediaItems": [
+      {
+        "title": "겨울 코트 · 인물 채색",
+        "type": "image",
+        "media": "assets/drawing-sketchbook/winter-portrait.png"
+      },
+      {
+        "title": "올림머리 소녀 · 캐릭터 스케치",
+        "type": "image",
+        "media": "assets/drawing-sketchbook/girl-sketch.png"
+      },
+      {
+        "title": "해골 · 형태 스터디",
+        "type": "image",
+        "media": "assets/drawing-sketchbook/skull-study.jpg"
+      },
+      {
+        "title": "창과 방패 · 판타지 전사",
+        "type": "image",
+        "media": "assets/drawing-sketchbook/fantasy-warrior.jpg"
+      },
+      {
+        "title": "엘프 · 캐릭터 러프",
+        "type": "image",
+        "media": "assets/drawing-sketchbook/elf-sketch.png"
+      },
+      {
+        "title": "여전사 · 의상 스케치",
+        "type": "image",
+        "media": "assets/drawing-sketchbook/warrior-costume.png"
+      },
+      {
+        "title": "인체 · 비례와 근육",
+        "type": "image",
+        "media": "assets/drawing-sketchbook/anatomy-study.png"
+      }
+    ]
+  },
+  {
     id: "burst-sample",
     title: "Burst · GIF 샘플",
     role: "GIF 뷰어 샘플",
