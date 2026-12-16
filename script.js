@@ -74,6 +74,10 @@ function playerConfig(work, extra = {}) {
     interactive: false,
     viewport: { padLeft: "7%", padRight: "7%", padTop: "8%", padBottom: "8%", transitionTime: 0 },
     ...extra,
+    success(player) {
+      window.configureSpineAdditive(player.sceneRenderer);
+      extra.success?.(player);
+    },
   };
 }
 function visibleAnimations(player, work) {

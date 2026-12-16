@@ -231,3 +231,7 @@ Headless Chromium의 실제 WebGL에서 포트폴리오 하위 경로, 하단 �
 ## v53 군중 배경 적용
 
 - 첨부 ZIP의 PNG를 원본 그대로 배경에 내장하고 assets/battle/backgrounds/courtyard-crowd.png에도 보관했습니다. 그림에 이미 저녁 톤이 포함되어 기존 CSS 밝기/채도 필터와 남색 오버레이를 제거했습니다. 중앙 시작 위치와 고정 배율 수평 카메라는 유지합니다.
+
+## v54 Additive 투명 캔버스 합성 호환성
+
+- 공식 SkeletonRenderer.pmaAdditiveBatching=false로 설정해 Additive 영역의 0 알파 출력을 피합니다. 갤러리와 전투의 모든 Spine 렌더러에 같은 호환성 함수를 사용합니다. 리소스 PMA와 슬롯 Additive 자체는 변경하지 않습니다.
