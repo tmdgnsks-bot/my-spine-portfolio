@@ -239,3 +239,9 @@ Headless Chromium의 실제 WebGL에서 포트폴리오 하위 경로, 하단 �
 ## v55 Additive 검은 사각형 수정
 
 - v54의 직접 합성만 적용하면 불투명 검정 배경이 포함된 Additive PNG에 검은 영역이 생기는 문제를 수정했습니다. Additive 슬롯에서만 RGB 밝기로 알파를 계산하고, Normal 슬롯에는 기존 셰이더 출력을 유지합니다. 공유 셰이더의 블렌드 모드 전환 전 배치를 flush하고 커버리지 uniform을 전환합니다. 원본 텍스처는 변경하지 않습니다.
+
+## v56 실제 Additive 발광 레이어
+
+- v55의 브라우저 source-over 합성으로 Additive가 Normal처럼 보이는 문제를 수정했습니다. 발광 RGB를 별도 WebGL 캔버스에 그리고 CSS mix-blend-mode: plus-lighter로 배경에 더합니다. 이후 Normal 슬롯은 발광 레이어를 마스킹해 그리기 순서를 유지합니다.
+- 발광 캔버스는 Additive가 있을 때만 생성하고 렌더러 해제 시 정리합니다. 원본 PNG/atlas/JSON과 Normal 셰이더는 유지합니다. plus-lighter 미지원 시 공식 Spine 합성으로 복귀합니다.
+- 실제 브라우저 픽셀 검사: 배경 (40,80,120) + 발광 (60,30,0) = (100,110,120). 검정 발광 영역은 배경 유지, 앞쪽 Normal은 발광 차폐. 갤러리·전투 공격·공유 투사체/피격 렌더러·모바일 스킬 검증 완료. macOS 실기기 검증은 미실시.

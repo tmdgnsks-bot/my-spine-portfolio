@@ -208,3 +208,5 @@ Spine®은 Esoteric Software의 상표입니다. 런타임과 공식 샘플은 �
 - 투명 WebGL 캔버스에서 Additive RGB의 알파가 0이 되어 일부 브라우저 합성에서 사라지는 문제를 수정했습니다. 공식 Spine 4.3의 pmaAdditiveBatching을 끄고 원래 Additive 블렌드로 그립니다. 갤러리/미리보기/전투 플레이어/더미/투사체 공유 이펙트 렌더러에 적용했으며 원본 PNG·atlas·Spine 슬롯 설정은 유지합니다.
 
 - Additive 호환성 후속 수정: Additive 텍스처의 검은 배경이 불투명해지지 않도록 전용 셰이더에서 발광 RGB의 최댓값을 커버리지 알파로 사용합니다. RGB Additive 블렌드는 유지하고 Normal 슬롯의 원래 알파 처리는 유지합니다. 셰이더 설치 실패 시 기존 Spine 렌더러로 되돌립니다.
+
+- Additive 합성을 별도 발광 캔버스와 CSS plus-lighter로 변경했습니다. 배경에 RGB를 실제로 더하며, 뒤쪽 발광은 앞쪽 Normal 슬롯의 알파로 가립니다. 원본 리소스는 유지합니다. 검정 영역 투명 유지, RGB 가산 결과, Normal 가림, 갤러리 해제, 전투·모바일 스킬을 Chromium에서 검증했습니다. 실제 macOS 확인은 별도로 필요합니다.
