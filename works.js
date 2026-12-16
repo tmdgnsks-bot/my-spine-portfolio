@@ -401,7 +401,7 @@ const works = [
       "인물",
       "판타지"
     ],
-    "description": "인물 채색과 판타지 캐릭터 러프, 인체·해골 형태 스터디를 모은 드로잉 작업입니다. 7점의 그림을 선택해 볼 수 있습니다.",
+    "description": "Spine 애니메이션 제작에 필요한 기초 드로잉 및 리소스 보완 역량을 보여주는 작업물입니다.\n\n인체 구조와 캐릭터 형태에 대한 이해를 바탕으로, 애니메이션 제작 과정에서 필요한 파츠 분할, 가려진 영역의 복원, 추가 파츠 제작 및 리소스 수정 등에 유연하게 대응할 수 있습니다.",
     "type": "image",
     "media": "assets/drawing-sketchbook/winter-portrait.png",
     "thumbnail": "assets/drawing-sketchbook/cover.webp",
