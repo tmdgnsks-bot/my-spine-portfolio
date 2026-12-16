@@ -235,3 +235,7 @@ Headless Chromium의 실제 WebGL에서 포트폴리오 하위 경로, 하단 �
 ## v54 Additive 투명 캔버스 합성 호환성
 
 - 공식 SkeletonRenderer.pmaAdditiveBatching=false로 설정해 Additive 영역의 0 알파 출력을 피합니다. 갤러리와 전투의 모든 Spine 렌더러에 같은 호환성 함수를 사용합니다. 리소스 PMA와 슬롯 Additive 자체는 변경하지 않습니다.
+
+## v55 Additive 검은 사각형 수정
+
+- v54의 직접 합성만 적용하면 불투명 검정 배경이 포함된 Additive PNG에 검은 영역이 생기는 문제를 수정했습니다. Additive 슬롯에서만 RGB 밝기로 알파를 계산하고, Normal 슬롯에는 기존 셰이더 출력을 유지합니다. 공유 셰이더의 블렌드 모드 전환 전 배치를 flush하고 커버리지 uniform을 전환합니다. 원본 텍스처는 변경하지 않습니다.
