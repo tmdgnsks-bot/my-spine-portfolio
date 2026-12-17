@@ -446,6 +446,25 @@ const works = [
     ]
   },
   {
+    "id": "boxing-monster",
+    "title": "복서 몬스터",
+    "role": "캐릭터 애니메이션",
+    "tags": [
+      "Spine",
+      "몬스터",
+      "복싱"
+    ],
+    "description": "복싱 글러브를 착용한 몬스터의 공격, 대기, 개별 대기 및 승리 애니메이션입니다.",
+    "type": "spine",
+    "skeleton": "assets/boxing-bed/Monster_Bed_boxing.json",
+    "atlas": "assets/boxing-bed/Monster_Bed_boxing.atlas.txt",
+    "animation": "attack",
+    "spineVersion": "4.3",
+    "thumbnail": "assets/previews/boxing-monster.webp",
+    "backgroundColor": "#65736b",
+    "featured": true
+  },
+  {
     id: "burst-sample",
     title: "Burst · GIF 샘플",
     role: "GIF 뷰어 샘플",
