@@ -135,8 +135,8 @@ const works = [
     id: "dog-walk",
     title: "사족보행",
     role: "캐릭터 애니메이션",
-    tags: ["강아지", "말", "양", "걷기", "달리기", "모션"],
-    description: "강아지 걷기·달리기와 말·양 달리기를 모은 사족보행 애니메이션 작업입니다.",
+    tags: ["강아지", "말", "양", "오리", "판다", "걷기", "달리기", "모션"],
+    description: "강아지 걷기·달리기와 말·양의 달리기, 장난감 말·판다·모자 오리의 이동 모션을 모은 동물 캐릭터 애니메이션 작업입니다.",
     type: "video",
     media: "assets/dog-walk/dog-walk.mp4",
     thumbnail: "assets/previews/dog-walk.webp",
@@ -171,6 +171,27 @@ const works = [
         media: "assets/quadruped/sheep-run.gif",
         thumbnail: "assets/previews/sheep-run.webp",
         backgroundColor: "#909090",
+      },
+      {
+        "title": "모자 오리 · 이동 모션",
+        "type": "gif",
+        "media": "assets/quadruped/hat-duck.gif",
+        "thumbnail": "assets/previews/hat-duck.webp",
+        "backgroundColor": "#909090"
+      },
+      {
+        "title": "장난감 말 · 달리기",
+        "type": "gif",
+        "media": "assets/quadruped/toy-horse.gif",
+        "thumbnail": "assets/previews/toy-horse.webp",
+        "backgroundColor": "#909090"
+      },
+      {
+        "title": "판다 · 달리기",
+        "type": "gif",
+        "media": "assets/quadruped/panda.gif",
+        "thumbnail": "assets/previews/panda.webp",
+        "backgroundColor": "#909090"
       },
     ],
   },
